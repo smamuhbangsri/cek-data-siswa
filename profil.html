@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Siswa</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .item {
+      margin-bottom: 12px;
+    }
+    .label {
+      font-size: 13px;
+      color: #666;
+    }
+    .value {
+      font-size: 16px;
+      font-weight: bold;
+      color: #000;
+    }
+    .divider {
+      height: 1px;
+      background: #e0e0e0;
+      margin: 15px 0;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-print {
+      background: #2563eb;
+      color: white;
+    }
+    .btn-back {
+      background: #e5e7eb;
+      color: #000;
+    }
+    @media print {
+      .btn { display: none; }
+      body { background: white; }
+      .container { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="profil">
+  <h1>Profil Siswa</h1>
+
+  <div class="item"><div class="label">Nama Lengkap</div><div class="value" id="nama"></div></div>
+  <div class="divider"></div>
+
+  <div class="item"><div class="label">NISN</div><div class="value" id="nisn"></div></div>
+  <div class="item"><div class="label">NIS</div><div class="value" id="nis"></div></div>
+  <div class="divider"></div>
+
+  <div class="item"><div class="label">Tempat Lahir</div><div class="value" id="tempat"></div></div>
+  <div class="item"><div class="label">Tanggal Lahir</div><div class="value" id="tanggal"></div></div>
+  <div class="divider"></div>
+
+  <div class="item"><div class="label">Nama Ayah</div><div class="value" id="ayah"></div></div>
+  <div class="item"><div class="label">Nama Ibu</div><div class="value" id="ibu"></div></div>
+
+  <button class="btn btn-print" onclick="window.print()">🖨️ Cetak Profil</button>
+  <button class="btn btn-back" onclick="window.location.href='index.html'">⬅️ Kembali</button>
+</div>
+
+<script>
+  // DATA SISWA (HARUS SAMA DENGAN index.html)
+    const dataSiswa = [
+{ nisn: "0085351747", nis: "3169", nama: "ABDUL FATHIR OKTABIANSYAH", tempatLahir: "LHOKSEUMAWE", tanggalLahir: "17 Oktober 2008", ayah: "YUSNITRIA SUDARMADI", ibu: "MEITRI WILDA" },
+{ nisn: "0082813787", nis: "3170", nama: "ABRAHAM RISKI WIJAYA", tempatLahir: "JEPARA", tanggalLahir: "07 Agustus 2008", ayah: "WAGEMAN", ibu: "PUJI ASIH" },
+{ nisn: "0075668380", nis: "3125", nama: "ADAM FIKRI HERMAWAN", tempatLahir: "JEPARA", tanggalLahir: "31 Juli 2007", ayah: "DENDY HIRMANTO", ibu: "TRI SETYANINGRUM" },
+{ nisn: "0085347255", nis: "3180", nama: "AFIFA SAHERA", tempatLahir: "JEPARA", tanggalLahir: "26 Agustus 2008", ayah: "WAGINI", ibu: "NARIYATI" },
+{ nisn: "0074583712", nis: "3126", nama: "AHMAD AGUNG WIBOWO", tempatLahir: "JEPARA", tanggalLahir: "21 Maret 2007", ayah: "RUSLAN", ibu: "SUMIYATI" },
+{ nisn: "0087347564", nis: "3128", nama: "AHMAD JIHAD SALSABIL", tempatLahir: "JEPARA", tanggalLahir: "10 Februari 2008", ayah: "SUBANDI", ibu: "SRI HARTATIK" },
+{ nisn: "0074176174", nis: "3129", nama: "Alfin Widiyan Nugroho", tempatLahir: "Jepara", tanggalLahir: "16 Oktober 2007", ayah: "Juwanto", ibu: "Pujianah" },
+{ nisn: "0084162940", nis: "3171", nama: "ANDIKA MUHAMAD SYARIFUDIN", tempatLahir: "JEPARA", tanggalLahir: "31 Juli 2008", ayah: "Hariyanto", ibu: "MUSRIYANIK" },
+{ nisn: "0075080236", nis: "3130", nama: "Asyawalul Aam Fitroct Putra Krishnavat", tempatLahir: "Jepara", tanggalLahir: "13 Oktober 2007", ayah: "Sapto Resnowadi", ibu: "Kuwati" },
+{ nisn: "0072501888", nis: "3131", nama: "Asyawalul Aan Fitroct Putra Krishnavat", tempatLahir: "Jepara", tanggalLahir: "13 Oktober 2007", ayah: "Sapto Resnowadi", ibu: "Kuwati" },
+{ nisn: "0079793875", nis: "3132", nama: "Ayunda Citra Maulidia Rahmalistiani", tempatLahir: "JEPARA", tanggalLahir: "23 Maret 2007", ayah: "RANDOKO", ibu: "SRI SULISTIYANI" },
+{ nisn: "3078004672", nis: "3134", nama: "BUNGA MELATI SURYANINGRUM", tempatLahir: "JEPARA", tanggalLahir: "26 September 2007", ayah: "Poniman", ibu: "SURYATI" },
+{ nisn: "0084770296", nis: "3181", nama: "CELSIKA DWI ANJANI", tempatLahir: "JEPARA", tanggalLahir: "11 Januari 2008", ayah: "Sumardi", ibu: "ADMI NURJANAH" },
+{ nisn: "0075095947", nis: "3182", nama: "CITRA DWI LESMANA", tempatLahir: "JEPARA", tanggalLahir: "03 Desember 2007", ayah: "SUHARTO", ibu: "SULINARSIH" },
+{ nisn: "0071781365", nis: "3136", nama: "DAMAR ALIT COKROPRANOTO", tempatLahir: "JEPARA", tanggalLahir: "23 November 2007", ayah: "MOHAMMAD MOCHTAR EFENDI", ibu: "LILIS SUSANA" },
+{ nisn: "0078372554", nis: "3183", nama: "DESI TRI WIJAYANTI", tempatLahir: "Jepara", tanggalLahir: "16 Desember 2007", ayah: "Suwarlan", ibu: "Kasniti" },
+{ nisn: "0088813064", nis: "3137", nama: "DEVA ELVIRA AN NAISA RAHMA", tempatLahir: "JEPARA", tanggalLahir: "09 Mei 2008", ayah: "PUJIANTO", ibu: "DWI ERMAWATI" },
+{ nisn: "0084054684", nis: "3172", nama: "DICKY SIGIT TRI IRWANSYAH", tempatLahir: "JEPARA", tanggalLahir: "01 Februari 2008", ayah: "Kaswoto", ibu: "RUKEMI" },
+{ nisn: "0084308414", nis: "3184", nama: "DWI WAHYU FITRIANI", tempatLahir: "JEPARA", tanggalLahir: "29 September 2007", ayah: "SUDARTO", ibu: "SUJIATI" },
+{ nisn: "0068088890", nis: "3192", nama: "FAIRUZAH YUSROH AN-NAFI'IE", tempatLahir: "Pemalang", tanggalLahir: "15 Desember 2006", ayah: "Dimyati", ibu: "Cynthia Salsabila Azcona" },
+{ nisn: "0077668599", nis: "3185", nama: "Fatimahtul Laras Asih", tempatLahir: "Jepara", tanggalLahir: "11 Desember 2007", ayah: "Sakimin", ibu: "Sutimah" },
+{ nisn: "0077990375", nis: "3138", nama: "FAUZIA DWITA MARSYAH", tempatLahir: "JEPARA", tanggalLahir: "25 Maret 2007", ayah: "SUKIBAN", ibu: "ISCHORIAH" },
+{ nisn: "0083372860", nis: "3139", nama: "FEBRY NURMALA JINGGA", tempatLahir: "JEPARA", tanggalLahir: "21 Februari 2008", ayah: "HADI SUPRIYANTO", ibu: "NAFI' ATUN" },
+{ nisn: "0084333300", nis: "3140", nama: "GALUH SYAHIRA DEWI KUSUMA", tempatLahir: "JEPARA", tanggalLahir: "08 Oktober 2008", ayah: "AHMAD ALIK ARIFIN", ibu: "DYAN RETNO MURTINING TYAS" },
+{ nisn: "0081585400", nis: "3179", nama: "HAFSHAH NABIL ADANI", tempatLahir: "JEPARA", tanggalLahir: "11 Maret 2008", ayah: "Wiwik Sumianto", ibu: "DIYAH ASRININGSIH" },
+{ nisn: "0087986696", nis: "3193", nama: "HANNIFA WAHANA PUTRI", tempatLahir: "JEPARA", tanggalLahir: "08 Agustus 2008", ayah: "AGUS WAHONO", ibu: "IFANA WIDIANI" },
+{ nisn: "0071957493", nis: "3141", nama: "ILMA NAFI'AH", tempatLahir: "Jepara", tanggalLahir: "24 Desember 2007", ayah: "JEMARI", ibu: "Sri Wati" },
+{ nisn: "0085557498", nis: "3142", nama: "Isnaini Sa'diyah", tempatLahir: "Jepara", tanggalLahir: "15 Oktober 2008", ayah: "Muhammad Safa'at", ibu: "Wahidah" },
+{ nisn: "0086332411", nis: "3143", nama: "JELITA SAFITRI", tempatLahir: "Jepara", tanggalLahir: "18 Mei 2008", ayah: "DAEM", ibu: "Rubiatun" },
+{ nisn: "0098671732", nis: "3145", nama: "JUNEYSA", tempatLahir: "JEPARA", tanggalLahir: "29 Juni 2009", ayah: "SUKAMTO", ibu: "SUTARIYAH" },
+{ nisn: "0086817908", nis: "3186", nama: "KHANSA AZMA SYAHIDA", tempatLahir: "Jepara", tanggalLahir: "29 Desember 2008", ayah: "SUNANTO", ibu: "ENDAH WIDYOWATI" },
+{ nisn: "0083105972", nis: "3146", nama: "KISYA NAHLA RAMADHAN", tempatLahir: "JEPARA", tanggalLahir: "17 September 2008", ayah: "YAKSUN", ibu: "ENUNG MARLINA" },
+{ nisn: "0081299284", nis: "3147", nama: "LAILATUL MUBAROKAH", tempatLahir: "JEPARA", tanggalLahir: "27 Agustus 2008", ayah: "AMIN SULISTIYO", ibu: "TATIK RUSTIYANI" },
+{ nisn: "0091141297", nis: "3148", nama: "MELINDA DWI ASTUTIK", tempatLahir: "Jepara", tanggalLahir: "22 Januari 2009", ayah: "KISTIYO", ibu: "Zulekah" },
+{ nisn: "0072656413", nis: "3246", nama: "MUHAMAD ZARKASIH AL FATIH", tempatLahir: "PATI", tanggalLahir: "28 Juni 2007", ayah: "Suwarno", ibu: "NAFIAH" },
+{ nisn: "0087552352", nis: "3173", nama: "MUHAMMAD CHOIRUL ANWAR", tempatLahir: "JEPARA", tanggalLahir: "25 Maret 2008", ayah: "Abdur Rohman", ibu: "LILIS SETIANINGSIH" },
+{ nisn: "0071216379", nis: "3194", nama: "MUHAMMAD FITRIYANTO BUDI UTOMO", tempatLahir: "JEPARA", tanggalLahir: "13 Oktober 2007", ayah: "Paidi", ibu: "JUMASRI" },
+{ nisn: "3080909082", nis: "3149", nama: "MUHAMMAD ILHAM DWI SAPUTRA", tempatLahir: "Jepara", tanggalLahir: "09 Agustus 2008", ayah: "Solekan", ibu: "Nuriyati" },
+{ nisn: "0077434848", nis: "3174", nama: "Muhammad Ivan Valent Arroby", tempatLahir: "Jepara", tanggalLahir: "18 Desember 2007", ayah: "Maskuri", ibu: "Ndarsi" },
+{ nisn: "0073306159", nis: "3150", nama: "MUHAMMAD LAZUARDI FATHANAUZAN SUSILO", tempatLahir: "Sukoharjo", tanggalLahir: "28 Oktober 2007", ayah: "ENDRO JKO SUSILO", ibu: "Adik Whidarini" },
+{ nisn: "0086658726", nis: "3175", nama: "MUHAMMAD RAFI AL KHALIFI", tempatLahir: "JEPARA", tanggalLahir: "14 April 2008", ayah: "ANDI KRISTIAWAN", ibu: "SRI WAHYUNI" },
+{ nisn: "0075319908", nis: "3151", nama: "NAFA'AH", tempatLahir: "JEPARA", tanggalLahir: "22 Agustus 2007", ayah: "PONO", ibu: "ENY KUSRINI" },
+{ nisn: "0084901129", nis: "3152", nama: "NAJWA TADZKIA ALYAHANUF", tempatLahir: "JEPARA", tanggalLahir: "03 April 2008", ayah: "NUR ALI", ibu: "DIANA DYAH HERAWATI" },
+{ nisn: "0087003800", nis: "3153", nama: "NEISYA AYU ANGGRAINI", tempatLahir: "Jepara", tanggalLahir: "22 Juli 2008", ayah: "Agus Salim", ibu: "Handriyani" },
+{ nisn: "0082622697", nis: "3154", nama: "Nigella Sativa", tempatLahir: "Jepara", tanggalLahir: "29 Juli 2008", ayah: "Yuli Tri Widodo", ibu: "Inti lestariningsih" },
+{ nisn: "0081459726", nis: "3187", nama: "NOVITA MAYA SARI", tempatLahir: "JEPARA", tanggalLahir: "21 November 2008", ayah: "WILY YATNO", ibu: "SITI ULFIANA SYARUL RIKA" },
+{ nisn: "0078201138", nis: "3155", nama: "RADHITYA ARFA ARIADHI", tempatLahir: "Jepara", tanggalLahir: "13 Oktober 2007", ayah: "Muhdzakir", ibu: "Lutfiyah Fatmawati" },
+{ nisn: "0084011890", nis: "3156", nama: "RAHMA AYUDIA PUSPA KHOIRUNNISA", tempatLahir: "JEPARA", tanggalLahir: "02 Januari 2008", ayah: "JUWADI", ibu: "MARSINAH" },
+{ nisn: "0084786073", nis: "3176", nama: "RAIHAN HILMY SYAHIR", tempatLahir: "Jepara", tanggalLahir: "10 April 2008", ayah: "Zainal Mustofa", ibu: "UMI MASLAHAH" },
+{ nisn: "0073298537", nis: "3157", nama: "RANA NAFIS KAYANA", tempatLahir: "JEPARA", tanggalLahir: "16 Desember 2007", ayah: "TAUFIQ SETIAWAN", ibu: "INDAH RATNA WIJAYANTI" },
+{ nisn: "0086798726", nis: "3158", nama: "Rara Aprilia Saputri", tempatLahir: "Jepara", tanggalLahir: "02 April 2008", ayah: "ALI MAS'UD", ibu: "Nur Amiati" },
+{ nisn: "0088993349", nis: "3159", nama: "RATIH KUMALASARI", tempatLahir: "JEPARA", tanggalLahir: "14 Februari 2008", ayah: "KASWIYANTO", ibu: "SULISTYAWATI" },
+{ nisn: "0089098442", nis: "3188", nama: "REVALINA DWI ROSSYANTI", tempatLahir: "JEPARA", tanggalLahir: "23 April 2008", ayah: "KUSRIYANTO", ibu: "KISWATI" },
+{ nisn: "0074866970", nis: "3160", nama: "RIRIN TRI NOVIANA", tempatLahir: "JEPARA", tanggalLahir: "21 November 2007", ayah: "Muhsin", ibu: "KOMI'ATIN" },
+{ nisn: "0077762921", nis: "3189", nama: "SAFA'ATUN KHASANAH", tempatLahir: "JEPARA", tanggalLahir: "22 September 2007", ayah: "Saripon", ibu: "PUJI IMMAWATI" },
+{ nisn: "0084479852", nis: "3161", nama: "SEERAFINA", tempatLahir: "JEPARA", tanggalLahir: "24 Mei 2008", ayah: "AKHMAD ABADI", ibu: "SUHARNIK" },
+{ nisn: "0085939337", nis: "3162", nama: "SERIN RANGGA RENDRA", tempatLahir: "Jepara", tanggalLahir: "17 Mei 2008", ayah: "RIZAL NOFANDRA", ibu: "Anik Purwatiningsih" },
+{ nisn: "0078187124", nis: "3177", nama: "SHAUMA HANIF NURINDRA", tempatLahir: "Jepara", tanggalLahir: "22 September 2007", ayah: "ANGGIT NUR ICHWAN", ibu: "Wahyu Indrawati" },
+{ nisn: "0072103526", nis: "3190", nama: "SISCA ANDHITA MAYLA LESTARI", tempatLahir: "JEPARA", tanggalLahir: "20 Mei 2007", ayah: "Edy Waluyo", ibu: "TARKATIN" },
+{ nisn: "0072753072", nis: "3163", nama: "SRI JULIATI AJENG NINGRUM", tempatLahir: "JEPARA", tanggalLahir: "06 Juli 2007", ayah: "Dimyati", ibu: "INDIYAH" },
+{ nisn: "0076052587", nis: "3164", nama: "SRI RAHMA AYU JULI KARENA", tempatLahir: "JEPARA", tanggalLahir: "10 Juli 2007", ayah: "RAHMADI", ibu: "MUGIYATI" },
+{ nisn: "0076363317", nis: "3165", nama: "Syafiq Jundan Al Faruq", tempatLahir: "Jepara", tanggalLahir: "20 November 2007", ayah: "Karjono", ibu: "Tika Aristiani" },
+{ nisn: "0085929005", nis: "3166", nama: "THALITA ARDELIA NACA", tempatLahir: "Jepara", tanggalLahir: "26 November 2007", ayah: "Teguh Cahyono", ibu: "Naning Kisnawati" },
+{ nisn: "0081820247", nis: "3167", nama: "VIKA FEBRIOLA", tempatLahir: "Jepara", tanggalLahir: "14 Februari 2008", ayah: "Miyatno", ibu: "Minarti" },
+{ nisn: "0085819032", nis: "3168", nama: "VIKI FEBRIANI", tempatLahir: "Jepara", tanggalLahir: "14 Februari 2008", ayah: "Miyatno", ibu: "Minarti" },
+{ nisn: "0088863562", nis: "3178", nama: "ZAKIYA AL AZIZ", tempatLahir: "JEPARA", tanggalLahir: "12 Juli 2008", ayah: "SUGIANTORO", ibu: "ENDANG SRIWATI" }
+];
+
+  const params = new URLSearchParams(window.location.search);
+  const keyword = params.get("nisn") || params.get("nis");
+
+  const siswa = dataSiswa.find(s => s.nisn === keyword || s.nis === keyword);
+
+  if (siswa) {
+    document.getElementById("nama").innerText = siswa.nama;
+    document.getElementById("nisn").innerText = siswa.nisn;
+    document.getElementById("nis").innerText = siswa.nis;
+    document.getElementById("tempat").innerText = siswa.tempatLahir;
+    document.getElementById("tanggal").innerText = siswa.tanggalLahir;
+    document.getElementById("ayah").innerText = siswa.ayah;
+    document.getElementById("ibu").innerText = siswa.ibu;
+  } else {
+    document.getElementById("profil").innerHTML = "<h2>Data siswa tidak ditemukan</h2>";
+  }
+</script>
+
+</body>
+</html>
